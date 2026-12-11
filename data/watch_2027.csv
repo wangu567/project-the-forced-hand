@@ -1,0 +1,13 @@
+id,candidate,forced_factor,reason_to_last,kill_switch,trigger,priced,instrument,score,action
+1,Oil supply (Hormuz / Gulf),Refiners replacing lost Gulf barrels,Only while flows stay below normal,Transit normalises; IEA sees a 2027 glut,Hormuz headlines; OPEC+ end-Mar and Jun 2027,Partly,Brent / WTI,4,Event Book B1
+2,First rate CUT after the 2026 hiking cycles (A1),Market must reprice a new cycle,A cycle turn lasts months,Data reverses / 'one and done',"Any Fed, ECB, BoE, RBA, RBNZ, BoC decision",Unknown until the day,The currency pairs,4,Event Book A1
+3,Central banks buying gold,"Reserve managers, price-insensitive (Q3 2026: 321t)","Ongoing, visible each quarter",WGC shows buying falling; Fed hikes lift real yields,WGC Q4 report ~early Feb 2027,Mostly,Gold,3,Log only
+4,Japan defending the yen,Finance ministry selling dollars,One-off while the rate gap is wide,BoJ hikes narrow the gap,USD/JPY 160-165,"Surprise, fades fast",USD/JPY,3,Log only
+5,MSCI Indonesia -> Standalone,Passive EM funds must sell,Decision by 30 Jun 2027,Reforms accepted (rule change),Feedback 30 Apr; decision by 30 Jun 2027,Largely,EIDO / USDIDR,3,Log only
+6,Philippine + Saudi bonds into JPM GBI-EM,Index funds must buy,Phase-in over months from 29 Jan 2027,Phase-in done / delay,29 Jan 2027,Likely (announced Apr 2026),Not retail,2,Story
+7,Oracle as a fallen angel,IG-only funds sell if 2 agencies cut to junk,Index exit forces weeks of selling,Deleveraging; rating stable,Second agency junk rating,Partly,ANGL after the fall,3,Log only
+8,China rare-earth controls,Buyers outside China,Licensing is ongoing,Another extension,~10 Jan 2027,Partly,Not retail,3,Watch
+9,Turkey's lira defence,Central bank selling reserves,"If reserves run out, devaluation keeps going",Reserves rebuilt / big hikes,Weekly reserve data,Controlled crawl,USD/TRY (costly swaps),3,Watch
+10,EU Russia sanctions steps,Buyers of Russian LNG and oil,Scheduled bans,Waivers / peace deal,"1, 15, 25 Jan 2027",Mostly,Not usual retail,2,Story
+11,ECB / BoE December hikes,-,-,-,17-18 Dec 2026,~89% priced,-,1,TRAP
+12,Treasury basis-trade unwind,Leveraged funds on margin,Only in a shock,Calm markets,Yield spike / funding stress,-,"US 10y, USD",2,Watch

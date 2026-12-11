@@ -1,0 +1,30 @@
+year,when,market,forced_actor,what_happened,score,law,retail_window,lesson
+2025,Dec 2024 - 30 Jul,Copper (COMEX),Importers racing a US tariff deadline,US copper ~27% over London; refined copper exempted 30 Jul -> COMEX -20% in a day,4,"3, then rule change",No,A tariff created the forced hand; a tariff exemption switched it off
+2025,18 Feb,AUD,Market repricing the RBA's first cut (A1),-0.19 ATR after 20 days (flat),4,3,Yes (rule),A1 rule trade that went flat: keep it in the record
+2025,All year,Gold,Central banks buying reserves whatever the price,"First close above $3,000 (Mar), $4,000 (Oct), $4,553 (Dec)",4,3,Yes,Ongoing price-insensitive buying is the steadiest forced hand
+2025,2-9 Apr,"US Treasuries, USD",Leveraged bond-trade funds on margin calls,10y +29 bp in a week; dollar fell with stocks; tariff pause ended it,4,1 + U-turn,No (1 week),A policy U-turn ends forced selling
+2025,H1,USD,Foreign holders hedging US assets,"Dollar index -10.7%, EUR/USD +12.7% in H1",3,3,Yes,Slow hedging flows can last months
+2025,2-5 May,Taiwan dollar,"Life insurers hedging, exporters converting","Up to +5% intraday, ~8% in two sessions",3,1 (contested),No,Two-day moves are too fast for retail
+2025,13-24 Jun,Oil,Nobody: no barrels lost,"+11% in a week, then -12.8% in 2 days on the ceasefire",1,B1 fade,Yes (fade),No lost supply = fade the spike
+2025,9-17 Oct,Silver (London),Shorts who had to deliver metal London lacked,Lease rates ~39%; record $54.47; eased when metal was flown in,5,"1, 4",Partly,Wins until supply arrives: leave before it does
+2025,10 Oct,Crypto,Leveraged longs auto-liquidated,~$19bn liquidated in a day,4,1,No (hours),One-off cascades reverse fast
+2025,21 Oct,Gold,Not identified,-5.7% in a day after +17% in 5 weeks,2,Story,No,A big move with no named actor is a story
+2025,Early Oct,JPY,Nobody (election repricing),USD/JPY +4% in a week,2,Story,No,A story can later create a forced hand (2026 interventions)
+2025,22 Oct,Oil,Buyers of Rosneft/Lukoil crude after US sanctions,"Brent +5% in a day, then absorbed by a glut",3,"2, 4",No (1 day),"A deep, oversupplied market absorbs forced re-routing"
+2026,13 Jan - 6 Feb,"Gold, silver",Leveraged longs: CME margin hikes,"Gold -10.8%, silver -28% on 30 Jan; gold -24% by June",4,"1, 4",Partly (aftermath),The crash day is too fast; the months after were tradable
+2026,3 Feb,AUD,RBA first hike (A1),+0.21 ATR after 20 days,4,3,Yes (rule),"A1 right way, small"
+2026,Late Jan; Oct,"Indonesia stocks, rupiah",Index funds facing an MSCI downgrade,Worst stock rout since 1998; rupiah record low,4,2,No,The threat alone moves price
+2026,28 Feb - Mar,Oil,Refiners replacing lost Gulf barrels (Hormuz <10% of normal),Brent +63% in March,5,4,Yes,Real lost supply = follow
+2026,11 Mar - Jun,Oil,"Governments selling stockpiles (IEA 400m bbl), then war ends",Brent -39% from the peak by late June,5,4,Yes,The stronger forced hand wins; exit when supply returns
+2026,29 Apr; 29 Jul,USD/JPY,Japan's finance ministry selling dollars,"-1.7% and -3.3%, back near 162 by Nov",3,3,No rule,One-off defences fade
+2026,From 29 Apr,Iranian rial,Holders under blockade and sanctions,-12% in a day; record lows,5,3,No,Sanctions keep pushing
+2026,May - Jul,"Belgian, French bonds",AA-only index funds after downgrades,Index provider proposed a BBB floor: forced selling switched off,3,Rule change,No,Ask: can the rule be changed?
+2026,May,"Mexico, Colombia bonds",Investment-grade-only holders,Downgrades mostly priced before,2,2,No,Priced before the cut
+2026,11 Jun,EUR,ECB first hike (A1),-2.65 ATR after 20 days (A1 lost),4,2,Yes (rule),Rule trades lose sometimes
+2026,8 Jul,NZD,RBNZ first hike (A1),+4.38 ATR after 20 days,4,3,Yes (rule),"A1 right way, big"
+2026,"Jan, May",Japan govt bonds,Nobody clearly forced (insurers sold by choice),30y record yields,2,Story,No,No forced actor = story
+2026,Mar,Gold ETFs,Nobody (holders followed price),Record $12bn monthly outflow,1,Story,No,Flows followed price
+2026,All year,US Treasuries,Leveraged funds shrinking slowly,"Basis trade ~$1.26tn -> ~$0.9tn, orderly",3,Depth,No,A deep market absorbs slow forced selling
+2026,Jan; Jul,"Silver, rare earths",Buyers outside China after export controls,"Dysprosium ~$2,300/kg outside China",4,3,No,Supply cuts keep pushing
+2026,16 Sep,USD,Fed first hike since 2023 (A1),+5.16 ATR after 20 days; 10y 5.31%,5,3,Yes (rule),"A1 right way, big"
+2026,Mar onwards,"Turkish lira, Kyrgyz som",Central banks spending reserves,No forced devaluation yet,3,4,Watch,The defender wins until it can't
