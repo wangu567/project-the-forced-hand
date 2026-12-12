@@ -3,8 +3,10 @@ import streamlit as st
 from forced_hand import DOCS
 from scenarios import load_scenarios, render
 import gaps
+import explainer
 
 st.caption("Deep Forced Hand analyses of live situations, newest first. Written before the outcome.")
+explainer.intro("cases")
 
 cases = sorted((DOCS / "cases").glob("*.md"), reverse=True)
 if not cases:

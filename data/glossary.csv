@@ -1,0 +1,45 @@
+term,meaning,like...
+Forced hand,"Someone who HAS to buy or sell, whatever the price.",An ice-cream seller who must sell before it melts.
+Priced in,"Already in the price because everyone knows about it.",Nobody pays extra for news everyone heard yesterday.
+Surprise (unpriced part),"The part of the news the market did not expect. Only this part moves prices.",The present you didn't know you were getting.
+Kill switch,"A sign, decided in advance, that says 'I was wrong, stop'.",A fire alarm: when it rings you leave; you don't argue.
+Trigger,"The event that must happen before you act.",The starting whistle in a race.
+Scenario / path,"One possible way the story could end, with a price range.",One ending of a choose-your-own-adventure book.
+Deal,"Path where the US and Iran agree and ships move freely again.",The fight ends and everyone shakes hands.
+Stalemate,"Path where nothing changes: no war, no peace.",A game where nobody scores.
+Escalation,"Path where the conflict gets worse and oil supply is lost.",The fight gets bigger.
+Probability (odds),"How likely something is, from 0% (never) to 100% (certain).",A 30% chance of rain.
+Probability-weighted price,"The average of all endings, giving likelier endings more weight.","If you get $10 half the time and $0 half the time, on average you get $5."
+Market-implied odds,"The odds that would make today's price 'fair', worked out backwards from the price.",Guessing what the crowd thinks from what they're willing to pay.
+Brent,"The main world oil price, from North Sea oil. Quoted in $ per barrel.",The 'price tag' for most of the world's oil.
+WTI,"The main US oil price (West Texas Intermediate).",Brent's American cousin.
+Barrel (bbl),"159 litres of oil, the standard unit.",About one bathtub of oil.
+mb/d,"Million barrels per day: how fast oil is flowing.",How many bathtubs flow through the pipe each day (in millions).
+Strait of Hormuz,"A narrow sea passage. About a fifth of the world's oil passes through it.",A busy one-lane bridge for oil ships.
+Blockade,"Stopping ships from entering or leaving ports.",Standing in the doorway so nobody gets out.
+Futures contract,"A promise to buy or sell something later at a price fixed today.",Pre-ordering a game at today's price.
+Front month,"The futures contract that expires soonest, the one most people trade.",The next bus to arrive.
+Futures curve,"The prices of all the futures months lined up, from soon to later.",A price list for mangoes today and every month after.
+Backwardation,"Later months are CHEAPER than now, because people want oil urgently today.",Mangoes cost more today than mangoes promised for October.
+Contango,"Later months are DEARER than now, usually because storage costs money.",Paying extra to have mangoes kept for you.
+Roll (roll yield),"What a holder gains or pays as a later contract creeps toward today's price.",Your cheap October mango promise slowly becoming worth today's price.
+Risk premium,"Extra pay for taking a risk others don't want. Not free money.",Getting paid more for the scary job.
+Volatility (vol),"How much and how fast a price jumps around.",A calm lake versus a stormy sea.
+Implied volatility / OVX,"How much movement option buyers are paying for. OVX is the oil version.","The price of 'storm insurance' tells you how stormy people expect it to get."
+Actual (realised) volatility,"How much the price really moved recently.",How stormy it actually was last week.
+Standard deviation (sd),"A 'normal-sized' move. 1 sd happens often, 3 sd rarely.",A normal-height jump versus a record jump.
+Options,"The right, not the duty, to buy or sell later at a set price.",A paid ticket you can choose to use or throw away.
+COT report,"Weekly government report showing who holds which futures positions.",A weekly class photo of who's betting which way.
+Managed money,"Hedge funds and trend-following funds in the COT report.","The big, fast-moving kids in the playground game."
+Net position,"Bets that price goes up minus bets that it goes down.",Votes for 'up' minus votes for 'down'.
+COT index,"Where the funds' net position sits in its 3-year range: 0% = most bearish, 100% = most bullish.",A thermometer for how one-sided the crowd is.
+Crowded short / long,"Most funds are betting the same way, near an extreme.",Everyone standing on one side of the boat.
+Short squeeze (forced buyer),"People who bet on a fall must buy back fast when the price rises, pushing it higher.",Everyone rushing to the other side of the boat at once.
+Open interest,"How many futures contracts are open right now.",How many people are still in the game.
+P&L,"Profit and loss: what you made or lost.",Your score at the end of the game.
+Entry price,"The price you buy or sell at.",What you paid at the shop.
+Spread and costs,"Fees and the gap between buy and sell prices. They eat into profit.",The shop keeping a little bit each time you trade.
+Fed hike,"The US central bank raising interest rates to slow inflation.",Making borrowing more expensive so people spend less.
+CPI / inflation,"How fast everyday prices are rising.",Your sweets costing more every year.
+Event Book B1,"A tested rule: follow oil moves only when real supply is lost; fade moves without lost barrels.",Only run when you see real smoke.
+Sealed log,"Writing your guess down, with a timestamp and a fingerprint, before you know the answer.",Putting your prediction in a sealed envelope.

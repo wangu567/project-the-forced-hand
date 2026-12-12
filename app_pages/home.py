@@ -67,3 +67,9 @@ st.warning(
     title="The honest rule",
     icon=":material/gavel:",
 )
+
+
+import explainer  # noqa: E402
+
+st.subheader("In simple words", divider="gray")
+explainer.intro("home")
