@@ -220,6 +220,10 @@ def render(spec: dict, key: str) -> None:
                     b.metric("COT index (3y)", f"{last['cot_index']:.0%}", label, delta_color="off",
                              help="0% = the most short in 3 years, 100% = the most long.")
                     st.caption(f"{last['net_pct_oi']:+.1%} of open interest. {read}")
+                    age = (pd.Timestamp.today() - last["date"]).days
+                    if age > 14:
+                        st.warning(f"This report is {age} days old: the source has not published newer data yet.",
+                                   icon=":material/schedule:")
             wide = pd.concat({n: d.set_index("date")["net"] for n, d in data.items()}, axis=1).sort_index().reset_index()
             st.echarts_chart(
                 {
