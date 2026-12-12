@@ -118,5 +118,10 @@ def load_watch() -> pd.DataFrame:
 
 
 @st.cache_data
+def load_watch_updates() -> pd.DataFrame:
+    return pd.read_csv(DATA / "watch_updates.csv")
+
+
+@st.cache_data
 def load_doc(name: str) -> str:
     return (DOCS / name).read_text(encoding="utf-8")

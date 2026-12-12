@@ -15,6 +15,8 @@ page = st.navigation(
                 help="Run the two-part test and the 0-5 checklist on a new idea, then seal it into your log before the outcome."),
         st.Page("app_pages/log.py", title="My sealed log", icon=":material/lock:",
                 help="Your sealed calls: add outcomes, check seals, download and re-upload the CSV."),
+        st.Page("app_pages/cases.py", title="Live cases", icon=":material/oil_barrel:",
+                help="Deep Forced Hand analyses of live situations (e.g. Brent and Iran's revenue cliff), written before the outcome."),
         st.Page("app_pages/watch.py", title="2027 watch list", icon=":material/visibility:",
                 help="Twelve 2027 candidates scored on 11 Dec 2026, with triggers and kill switches."),
         st.Page("app_pages/catalogue.py", title="2025-26 catalogue", icon=":material/history:",
