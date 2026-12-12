@@ -2,16 +2,15 @@
 import pandas as pd
 import streamlit as st
 
-from forced_hand import DATA, load_doc
+from forced_hand import DATA, DOCS
 
 
-@st.cache_data
 def load_glossary() -> pd.DataFrame:
     return pd.read_csv(DATA / "glossary.csv")
 
 
 def theory() -> None:
-    st.markdown(load_doc("SIMPLE_THEORY.md"))
+    st.markdown((DOCS / "SIMPLE_THEORY.md").read_text(encoding="utf-8"))
 
 
 def glossary(key: str) -> None:

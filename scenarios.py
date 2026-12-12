@@ -9,8 +9,8 @@ import pandas as pd
 import streamlit as st
 
 
-@st.cache_data
 def load_scenarios(path: str) -> dict:
+    """Read fresh every run (tiny file), so edits to a case's .json show up without a reboot."""
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
