@@ -115,5 +115,13 @@
  ],
  "ticker": "BZ=F",
  "fallback_price": 82.74,
- "fallback_note": "last trade Fri 11 Dec 2026 21:00 UTC (settlement ~$84.77), Yahoo BZ=F front-month"
+ "fallback_note": "last trade Fri 11 Dec 2026 21:00 UTC (settlement ~$84.77), Yahoo BZ=F front-month",
+ "gaps": {
+  "curve_root": "BZ",
+  "vol_index": "^OVX",
+  "cot_ice_brent": true,
+  "cot_cftc": {
+   "NYMEX WTI": "067651"
+  }
+ }
 }

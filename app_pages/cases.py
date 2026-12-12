@@ -2,6 +2,7 @@ import streamlit as st
 
 from forced_hand import DOCS
 from scenarios import load_scenarios, render
+import gaps
 
 st.caption("Deep Forced Hand analyses of live situations, newest first. Written before the outcome.")
 
@@ -23,7 +24,10 @@ text = path.read_text(encoding="utf-8")
 
 spec_path = path.with_suffix(".json")
 if spec_path.exists():
-    render(load_scenarios(str(spec_path)), key=path.stem)
+    spec = load_scenarios(str(spec_path))
+    render(spec, key=path.stem)
+    if spec.get("gaps"):
+        gaps.render(spec, key=path.stem)
 
 st.download_button("Download this case (Markdown)", text, path.name, "text/markdown", icon=":material/download:")
 st.markdown(text)
