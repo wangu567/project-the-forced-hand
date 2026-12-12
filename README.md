@@ -23,3 +23,8 @@ streamlit run streamlit_app.py
 Streamlit Community Cloud → New app → this repo, branch `main`, file `streamlit_app.py`.
 
 Research, not investment advice.
+
+## Share only the Live cases
+- Quick: add `?share=cases` to the app URL, e.g. `https://<your-app>.streamlit.app/?share=cases` (no menu shown).
+- Clean separate link: Streamlit Community Cloud → New app → this repo, branch `main`, file **`live_cases.py`**,
+  custom subdomain e.g. `forced-hand-live`.

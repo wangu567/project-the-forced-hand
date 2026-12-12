@@ -191,7 +191,7 @@ def render(spec: dict, key: str) -> None:
                         f"The scenario moves are: {moves}.")
             st.caption(("Options look CHEAP vs recent moves: a gap worth watching. " if cheap else
                         "Options are not cheap vs recent moves: the fork already looks priced in volatility. ")
-                       + "Your research: volatility gauges forecast size, not direction.")
+                       + "Past testing: volatility gauges forecast size, not direction.")
 
     with tab_pos:
         sources = []
@@ -239,5 +239,5 @@ def render(spec: dict, key: str) -> None:
                 alt="Hedge fund net positions in Brent and WTI over three years",
             )
             st.caption("Weekly CFTC and ICE Commitments of Traders, positions as of Tuesday. Untested for oil: "
-                       "your FX COT research found the crowd is usually wrong at extremes, but that has not been "
+                       "FX COT testing found the crowd is usually wrong at extremes, but that has not been "
                        "checked on crude. Info only.")
