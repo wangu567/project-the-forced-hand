@@ -1,4 +1,4 @@
-"""Scenario fan chart for a live case: judgment paths with ranges and editable probabilities."""
+"""Scenario fan chart for a live case: judgment paths, current price, 'priced in?' odds and a trade P&L check."""
 
 from __future__ import annotations
 
@@ -14,6 +14,21 @@ def load_scenarios(path: str) -> dict:
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
+@st.cache_data(ttl=900, show_spinner=False)
+def live_price(ticker: str) -> tuple[float, str] | None:
+    """Last hourly price from Yahoo; None if unavailable (the app then uses the case's fallback)."""
+    try:
+        import yfinance as yf
+
+        h = yf.Ticker(ticker).history(period="5d", interval="1h")
+        if h.empty:
+            return None
+        ts = h.index[-1].tz_convert("UTC").strftime("%d %b %Y %H:%M UTC")
+        return float(h["Close"].iloc[-1]), f"Yahoo {ticker}, last hourly price {ts}"
+    except Exception:
+        return None
+
+
 def build_paths(spec: dict) -> pd.DataFrame:
     """Daily mid/low/high per scenario, linearly interpolated between the given points."""
     frames = []
@@ -23,11 +38,10 @@ def build_paths(spec: dict) -> pd.DataFrame:
         daily = pts.set_index("date").resample("D").asfreq().interpolate("time")
         daily.columns = [f"{s['name']}", f"{s['name']}_low", f"{s['name']}_high"]
         frames.append(daily)
-    df = pd.concat(frames, axis=1).ffill()
-    return df
+    return pd.concat(frames, axis=1).ffill()
 
 
-def fan_chart(spec: dict, probs: dict[str, float]) -> tuple[dict, pd.DataFrame]:
+def fan_chart(spec: dict, probs: dict[str, float], now: float, entry: float | None) -> tuple[dict, pd.DataFrame]:
     df = build_paths(spec)
     names = [s["name"] for s in spec["scenarios"]]
     df["Probability-weighted"] = sum(df[n] * probs[n] for n in names)
@@ -45,13 +59,16 @@ def fan_chart(spec: dict, probs: dict[str, float]) -> tuple[dict, pd.DataFrame]:
         series.append({"type": "line", "name": n, "showSymbol": False, "lineStyle": {"width": 2},
                        "endLabel": {"show": True, "formatter": "{a}"},
                        "encode": {"x": "date", "y": n, "tooltip": [n, f"{n}_low", f"{n}_high"]}})
+    price_lines = [{"name": f"Now ${now:.2f}", "yAxis": round(now, 2)}]
+    if entry is not None and abs(entry - now) > 0.005:
+        price_lines.append({"name": f"Entry ${entry:.2f}", "yAxis": round(entry, 2)})
     series.append({
         "type": "line", "name": "Probability-weighted", "showSymbol": False,
         "lineStyle": {"width": 2, "type": "dashed"},
         "endLabel": {"show": True, "formatter": "Weighted"},
         "encode": {"x": "date", "y": "Probability-weighted"},
         "markLine": {"symbol": "none", "label": {"formatter": "{b}", "position": "insideEndTop"},
-                     "data": [{"name": label, "xAxis": d} for d, label in spec.get("events", [])]},
+                     "data": [{"name": label, "xAxis": d} for d, label in spec.get("events", [])] + price_lines},
     })
     option = {
         "dataset": {"source": data},
@@ -65,10 +82,36 @@ def fan_chart(spec: dict, probs: dict[str, float]) -> tuple[dict, pd.DataFrame]:
     return option, df
 
 
+def implied_odds(spec: dict, price: float, middle_prob: float) -> dict[str, float] | None:
+    """Odds that make the probability-weighted END price equal today's price.
+
+    Holds the middle path's probability fixed (one equation, three unknowns) and splits the rest
+    between the lowest and highest paths. Returns None if no valid split exists.
+    """
+    ends = {s["name"]: s["points"][-1][1] for s in spec["scenarios"]}
+    order = sorted(ends, key=ends.get)
+    low, mid, high = order[0], order[len(order) // 2], order[-1]
+    rest = 1 - middle_prob
+    if rest <= 0 or len(order) != 3:
+        return None
+    p_high = (price - middle_prob * ends[mid] - rest * ends[low]) / (ends[high] - ends[low])
+    if not 0 <= p_high <= rest:
+        return None
+    return {low: rest - p_high, mid: middle_prob, high: p_high}
+
+
 def render(spec: dict, key: str) -> None:
     names = [s["name"] for s in spec["scenarios"]]
+    ends = {s["name"]: s["points"][-1][1] for s in spec["scenarios"]}
+    end_lo = {s["name"]: s["points"][-1][2] for s in spec["scenarios"]}
+    end_hi = {s["name"]: s["points"][-1][3] for s in spec["scenarios"]}
+    end_date = spec["scenarios"][0]["points"][-1][0]
+
     st.subheader("Price scenarios", divider="gray")
     st.caption(f"{spec['instrument']} · as of {spec['as_of']} · {spec['note']}")
+
+    live = live_price(spec["ticker"]) if spec.get("ticker") else None
+    now, source = live if live else (spec["fallback_price"], spec.get("fallback_note", "saved price"))
 
     cols = st.columns(len(names))
     raw = {}
@@ -80,26 +123,84 @@ def render(spec: dict, key: str) -> None:
     if total != 100:
         st.caption(f"Your weights add to {total}%; they are rescaled to 100%.")
 
-    option, df = fan_chart(spec, probs)
-    start = df.iloc[0][names[0]]
-    end = df.iloc[-1]
-    weighted = end["Probability-weighted"]
-    up = max(end[n] for n in names) - start
-    down = min(end[n] for n in names) - start
+    with st.container(border=True):
+        st.markdown("**Trade check**")
+        c1, c2, c3 = st.columns(3, vertical_alignment="bottom")
+        side = c1.segmented_control("Direction", ["Buy", "Sell"], default="Buy", key=f"{key}_side")
+        entry = c2.number_input("Entry price ($/bbl)", min_value=1.0, value=float(round(now, 2)), step=0.5,
+                                key=f"{key}_entry")
+        size = c3.number_input("Barrels", min_value=1, value=100, step=10, key=f"{key}_size",
+                               help="1 standard Brent contract = 1,000 barrels; many CFDs trade in 1-100 barrel units.")
+        st.caption(f"Current price ${now:.2f} · {source}. Costs, spread and overnight financing are not included.")
 
+    option, df = fan_chart(spec, probs, now, entry)
+    sign = 1 if side != "Sell" else -1
+
+    weighted_end = df.iloc[-1]["Probability-weighted"]
     m1, m2, m3 = st.columns(3)
-    m1.metric("Weighted price at the end", f"${weighted:.0f}", f"{weighted - start:+.1f} vs ${start:.0f} today")
-    m2.metric("Best-case path move", f"{up:+.0f} $/bbl", help="Highest scenario's central path at the end vs today.")
-    m3.metric("Worst-case path move", f"{down:+.0f} $/bbl", help="Lowest scenario's central path at the end vs today.")
+    m1.metric("Current price", f"${now:.2f}")
+    m2.metric("Your weighted end price", f"${weighted_end:.1f}", f"{weighted_end - now:+.1f} vs now")
+    exp_pnl = sign * (weighted_end - entry)
+    m3.metric(f"Expected P&L ({side or 'Buy'})", f"{exp_pnl:+.2f} $/bbl", f"${exp_pnl * size:+,.0f} on {size:,} bbl",
+              delta_color="normal" if exp_pnl else "off")
 
     st.echarts_chart(
         option,
         height=430,
-        alt="Brent scenario paths to end-March 2027: deal falls to the 70s, stalemate drifts near 82, escalation jumps above 100",
+        alt="Brent scenario paths to end-March 2027 with today's price line: stalemate ends near today's price, "
+            "deal lower, escalation above 100",
     )
-    st.table(
-        {s["name"]: f"{probs[s['name']]:.0%} · {s['why']} · ends ${s['points'][-1][2]}-{s['points'][-1][3]}"
-         for s in spec["scenarios"]},
-        border="horizontal",
-        alt="Scenario probabilities, drivers and end ranges",
+
+    rows = []
+    for n in names:
+        pnl_mid = sign * (ends[n] - entry)
+        pnl_a, pnl_b = sign * (end_lo[n] - entry), sign * (end_hi[n] - entry)
+        rows.append({
+            "Path": n,
+            "Your odds": probs[n],
+            f"Price on {end_date}": ends[n],
+            "P&L $/bbl (central)": round(pnl_mid, 2),
+            "P&L % (central)": pnl_mid / entry,
+            "P&L $/bbl (range)": f"{min(pnl_a, pnl_b):+.1f} to {max(pnl_a, pnl_b):+.1f}",
+            f"P&L $ on {size:,} bbl": round(pnl_mid * size),
+        })
+    st.dataframe(
+        pd.DataFrame(rows),
+        hide_index=True,
+        column_config={
+            "Your odds": st.column_config.NumberColumn(format="percent"),
+            f"Price on {end_date}": st.column_config.NumberColumn(format="$%.0f"),
+            "P&L % (central)": st.column_config.NumberColumn(format="percent"),
+            f"P&L $ on {size:,} bbl": st.column_config.NumberColumn(format="dollar"),
+        },
+        alt="Profit or loss at the end of each path for the chosen trade",
     )
+    stale = next((n for n in names if n.lower().startswith("stale")), None)
+    if stale:
+        p = sign * (ends[stale] - entry)
+        verdict = "a profit" if p > 1 else "a loss" if p < -1 else "about break-even"
+        st.info(f"If the {stale.lower()} plays out, a {(side or 'Buy').lower()} at ${entry:.2f} ends near "
+                f"${ends[stale]:.0f}: {p:+.2f} $/bbl ({p / entry:+.1%}), {verdict}. "
+                f"The range for that path is ${end_lo[stale]:.0f}-{end_hi[stale]:.0f}.",
+                title=f"{stale} answer", icon=":material/calculate:")
+
+    st.subheader("Is it priced in?", divider="gray")
+    mid_name = sorted(ends, key=ends.get)[1]
+    implied = implied_odds(spec, now, probs[mid_name])
+    if implied is None:
+        st.warning(f"No mix of these paths matches ${now:.2f} with {mid_name.lower()} at {probs[mid_name]:.0%}. "
+                   "The price sits outside the paths' end values.", title="Outside the paths")
+    else:
+        hi_name = max(ends, key=ends.get)
+        cols = st.columns(len(names))
+        for col, n in zip(cols, sorted(ends, key=ends.get)):
+            col.metric(f"Market-implied {n.lower()}", f"{implied[n]:.0%}", f"{implied[n] - probs[n]:+.0%} vs your odds",
+                       delta_color="off")
+        gap = probs[hi_name] - implied[hi_name]
+        lean = ("you see MORE upside risk than the market prices" if gap > 0.03
+                else "you see LESS upside risk than the market prices" if gap < -0.03 else "you and the market roughly agree")
+        st.caption(
+            f"Method: the odds that make the weighted end price equal today's ${now:.2f}, holding {mid_name.lower()} at "
+            f"your {probs[mid_name]:.0%}. Read: {lean}. Futures prices are not pure forecasts (risk premium, "
+            "contract roll), so treat this as a rough read."
+        )

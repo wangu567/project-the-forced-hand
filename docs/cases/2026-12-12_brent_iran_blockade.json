@@ -112,5 +112,8 @@
    "2027-01-04",
    "New US Congress"
   ]
- ]
+ ],
+ "ticker": "BZ=F",
+ "fallback_price": 82.74,
+ "fallback_note": "last trade Fri 11 Dec 2026 21:00 UTC (settlement ~$84.77), Yahoo BZ=F front-month"
 }
