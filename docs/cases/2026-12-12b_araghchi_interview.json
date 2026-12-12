@@ -123,5 +123,32 @@
   "cot_cftc": {
    "NYMEX WTI": "067651"
   }
+ },
+ "hero": {
+  "title": "Three ways this could end by March",
+  "hook": "Iran's oil money is expected to run out by the end of December because its oil ships are blocked. When someone runs out of money, they make a deal... or do something drastic.",
+  "paths": [
+   {
+    "emoji": "🟢",
+    "label": "A deal",
+    "text": "Oil gets cheaper",
+    "range": "about $70-78 a barrel",
+    "scenario": "Deal"
+   },
+   {
+    "emoji": "⚪",
+    "label": "Nothing changes",
+    "text": "Oil stays roughly where it is",
+    "range": "$78-90 a barrel",
+    "scenario": "Stalemate"
+   },
+   {
+    "emoji": "🔴",
+    "label": "Things get worse",
+    "text": "Oil jumps above $100",
+    "range": "$100-120 a barrel",
+    "scenario": "Escalation"
+   }
+  ]
  }
 }
