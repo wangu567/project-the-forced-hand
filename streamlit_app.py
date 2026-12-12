@@ -7,7 +7,7 @@ st.set_page_config(page_title="Project The Forced Hand", page_icon=":material/fr
 if "log" not in st.session_state:
     st.session_state.log = empty_log()
 
-CASES = st.Page("app_pages/cases.py", title="Live cases", icon=":material/oil_barrel:",
+CASES = st.Page("app_pages/cases.py", title="Live cases", icon=":material/oil_barrel:", default=True,
                 help="Deep Forced Hand analyses of live situations (e.g. Brent and Iran's revenue cliff), written before the outcome.")
 
 # Share mode: ?share=cases shows only the Live cases page, with no menu.
@@ -20,13 +20,13 @@ if st.query_params.get("share") == "cases":
 
 page = st.navigation(
     [
-        st.Page("app_pages/home.py", title="The theory", icon=":material/front_hand:", default=True,
+        CASES,
+        st.Page("app_pages/home.py", title="The theory", icon=":material/front_hand:",
                 help="What a forced hand is, the two-part test and the five laws."),
         st.Page("app_pages/scorer.py", title="Score a candidate", icon=":material/fact_check:",
                 help="Run the two-part test and the 0-5 checklist on a new idea, then seal it into your log before the outcome."),
         st.Page("app_pages/log.py", title="My sealed log", icon=":material/lock:",
                 help="Your sealed calls: add outcomes, check seals, download and re-upload the CSV."),
-        CASES,
         st.Page("app_pages/watch.py", title="2027 watch list", icon=":material/visibility:",
                 help="Twelve 2027 candidates scored on 11 Dec 2026, with triggers and kill switches."),
         st.Page("app_pages/catalogue.py", title="2025-26 catalogue", icon=":material/history:",
