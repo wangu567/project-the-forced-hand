@@ -1,0 +1,116 @@
+{
+ "instrument": "Brent crude, $ per barrel",
+ "as_of": "2026-12-12",
+ "note": "Judgment paths, not a model. Ranges show where each path could sit; probabilities are editable.",
+ "scenarios": [
+  {
+   "name": "Deal",
+   "prob": 0.28,
+   "why": "Hormuz reopens, blockade eased, IAEA steps",
+   "points": [
+    [
+     "2026-12-11",
+     85,
+     85,
+     85
+    ],
+    [
+     "2027-01-15",
+     82,
+     78,
+     86
+    ],
+    [
+     "2027-02-15",
+     76,
+     71,
+     80
+    ],
+    [
+     "2027-03-31",
+     74,
+     70,
+     78
+    ]
+   ]
+  },
+  {
+   "name": "Stalemate",
+   "prob": 0.4,
+   "why": "No war, no peace; attacks at today's pace; surplus slowly builds",
+   "points": [
+    [
+     "2026-12-11",
+     85,
+     85,
+     85
+    ],
+    [
+     "2027-01-15",
+     84,
+     79,
+     89
+    ],
+    [
+     "2027-02-15",
+     83,
+     77,
+     89
+    ],
+    [
+     "2027-03-31",
+     82,
+     76,
+     90
+    ]
+   ]
+  },
+  {
+   "name": "Escalation",
+   "prob": 0.32,
+   "why": "Iran tries to break the blockade (escorts, Gulf ports, bypass routes) or US/Israel strikes resume",
+   "points": [
+    [
+     "2026-12-11",
+     85,
+     85,
+     85
+    ],
+    [
+     "2027-01-01",
+     88,
+     83,
+     94
+    ],
+    [
+     "2027-01-31",
+     108,
+     96,
+     120
+    ],
+    [
+     "2027-02-28",
+     108,
+     95,
+     122
+    ],
+    [
+     "2027-03-31",
+     105,
+     92,
+     120
+    ]
+   ]
+  }
+ ],
+ "events": [
+  [
+   "2026-12-31",
+   "Iran's oil money runs out"
+  ],
+  [
+   "2027-01-04",
+   "New US Congress"
+  ]
+ ]
+}

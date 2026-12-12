@@ -1,6 +1,7 @@
 import streamlit as st
 
 from forced_hand import DOCS
+from scenarios import load_scenarios, render
 
 st.caption("Deep Forced Hand analyses of live situations, newest first. Written before the outcome.")
 
@@ -9,9 +10,20 @@ if not cases:
     st.info("No live cases yet.", icon=":material/inbox:")
     st.stop()
 
-names = {p.stem.replace("_", " ", 1).replace("_", " ").capitalize(): p for p in cases}
+
+def label(p) -> str:
+    first = p.read_text(encoding="utf-8").splitlines()[0].lstrip("# ").strip()
+    return first or p.stem
+
+
+names = {label(p): p for p in cases}
 choice = st.selectbox("Case", list(names))
-text = names[choice].read_text(encoding="utf-8")
-st.download_button("Download this case (Markdown)", text, names[choice].name, "text/markdown",
-                   icon=":material/download:")
+path = names[choice]
+text = path.read_text(encoding="utf-8")
+
+spec_path = path.with_suffix(".json")
+if spec_path.exists():
+    render(load_scenarios(str(spec_path)), key=path.stem)
+
+st.download_button("Download this case (Markdown)", text, path.name, "text/markdown", icon=":material/download:")
 st.markdown(text)
