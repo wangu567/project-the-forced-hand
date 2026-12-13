@@ -1,0 +1,158 @@
+{
+ "instrument": "Brent crude, $ per barrel",
+ "as_of": "2026-12-13",
+ "note": "Judgment paths, not a model. Ranges show where each path could sit; probabilities are editable.",
+ "scenarios": [
+  {
+   "name": "Deal",
+   "prob": 0.3,
+   "why": "Hormuz reopens, blockade eased, IAEA steps",
+   "points": [
+    [
+     "2026-12-11",
+     85,
+     85,
+     85
+    ],
+    [
+     "2027-01-15",
+     82,
+     78,
+     86
+    ],
+    [
+     "2027-02-15",
+     76,
+     71,
+     80
+    ],
+    [
+     "2027-03-31",
+     74,
+     70,
+     78
+    ]
+   ]
+  },
+  {
+   "name": "Stalemate",
+   "prob": 0.38,
+   "why": "No war, no peace; attacks at today's pace; surplus slowly builds",
+   "points": [
+    [
+     "2026-12-11",
+     85,
+     85,
+     85
+    ],
+    [
+     "2027-01-15",
+     84,
+     79,
+     89
+    ],
+    [
+     "2027-02-15",
+     83,
+     77,
+     89
+    ],
+    [
+     "2027-03-31",
+     82,
+     76,
+     90
+    ]
+   ]
+  },
+  {
+   "name": "Escalation",
+   "prob": 0.32,
+   "why": "Iran tries to break the blockade (escorts, Gulf ports, bypass routes) or US/Israel strikes resume",
+   "points": [
+    [
+     "2026-12-11",
+     85,
+     85,
+     85
+    ],
+    [
+     "2027-01-01",
+     88,
+     83,
+     94
+    ],
+    [
+     "2027-01-31",
+     108,
+     96,
+     120
+    ],
+    [
+     "2027-02-28",
+     108,
+     95,
+     122
+    ],
+    [
+     "2027-03-31",
+     105,
+     92,
+     120
+    ]
+   ]
+  }
+ ],
+ "events": [
+  [
+   "2026-12-14",
+   "G20 summit (Miami)"
+  ],
+  [
+   "2026-12-31",
+   "Iran's oil money runs out"
+  ],
+  [
+   "2027-01-04",
+   "New US Congress"
+  ]
+ ],
+ "ticker": "BZ=F",
+ "fallback_price": 82.74,
+ "fallback_note": "last trade Fri 11 Dec 2026 21:00 UTC (settlement ~$84.77), Yahoo BZ=F front-month",
+ "gaps": {
+  "curve_root": "BZ",
+  "vol_index": "^OVX",
+  "cot_ice_brent": true,
+  "cot_cftc": {
+   "NYMEX WTI": "067651"
+  }
+ },
+ "hero": {
+  "title": "Three ways this could end by March",
+  "hook": "Iran's oil money is expected to run out by the end of December because its oil ships are blocked. This weekend the US offered a small olive branch (medicine, fuel, a 3-day pause) and Iran's Revolutionary Guards reportedly called it an insult. Both sides now want a deal, but on very different terms.",
+  "paths": [
+   {
+    "emoji": "🟢",
+    "label": "A deal",
+    "text": "Oil gets cheaper",
+    "range": "about $70-78 a barrel",
+    "scenario": "Deal"
+   },
+   {
+    "emoji": "⚪",
+    "label": "Nothing changes",
+    "text": "Oil stays roughly where it is",
+    "range": "$78-90 a barrel",
+    "scenario": "Stalemate"
+   },
+   {
+    "emoji": "🔴",
+    "label": "Things get worse",
+    "text": "Oil jumps above $100",
+    "range": "$100-120 a barrel",
+    "scenario": "Escalation"
+   }
+  ]
+ }
+}
