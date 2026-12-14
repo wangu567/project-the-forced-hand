@@ -38,8 +38,8 @@ if spec and spec.get("hero"):
             if prob is not None:
                 st.caption(f"My rough odds: {prob:.0%}")
     if now:
-        st.caption(f"Oil (Brent) today: about ${now:.0f} a barrel. Scroll down to move the odds yourself "
-                   "and see where the price could go.")
+        template = hero.get("now_caption", "Oil (Brent) today: about ${now:.0f} a barrel.")
+        st.caption(template.format(now=now) + " Scroll down to move the odds yourself and see where the price could go.")
     st.divider()
 
 explainer.intro("cases")

@@ -1,0 +1,184 @@
+{
+ "instrument": "USDJPY, yen per US dollar",
+ "as_of": "2026-12-14",
+ "note": "Judgment paths, not a model. Ranges show where each path could sit; probabilities are editable.",
+ "scenarios": [
+  {
+   "name": "Defended",
+   "prob": 0.6,
+   "why": "Japan and the US keep capping it below about 164-165: warnings, then intervention; sharp drops, slow grind back",
+   "points": [
+    [
+     "2026-12-14",
+     161.5,
+     161.5,
+     161.5
+    ],
+    [
+     "2027-01-15",
+     160,
+     156,
+     164
+    ],
+    [
+     "2027-02-15",
+     158,
+     153,
+     163
+    ],
+    [
+     "2027-03-31",
+     157,
+     152,
+     163
+    ]
+   ]
+  },
+  {
+   "name": "Breaks",
+   "prob": 0.15,
+   "why": "US support fades, oil spikes on Hormuz escalation or the Fed hikes hard; the line gives way above 165",
+   "points": [
+    [
+     "2026-12-14",
+     161.5,
+     161.5,
+     161.5
+    ],
+    [
+     "2027-01-15",
+     164,
+     161,
+     166.5
+    ],
+    [
+     "2027-02-15",
+     166.5,
+     163,
+     170
+    ],
+    [
+     "2027-03-31",
+     168,
+     164,
+     172
+    ]
+   ]
+  },
+  {
+   "name": "Reversal",
+   "prob": 0.25,
+   "why": "Bank of Japan hikes, the Fed pauses as US CPI falls, an Iran deal cuts Japan's oil bill, carry trades unwind",
+   "points": [
+    [
+     "2026-12-14",
+     161.5,
+     161.5,
+     161.5
+    ],
+    [
+     "2027-01-15",
+     157,
+     152,
+     161
+    ],
+    [
+     "2027-02-15",
+     152,
+     147,
+     157
+    ],
+    [
+     "2027-03-31",
+     149,
+     144,
+     154
+    ]
+   ]
+  }
+ ],
+ "events": [
+  [
+   "2027-01-27",
+   "Fed meeting"
+  ],
+  [
+   "2027-03-31",
+   "Japan fiscal year-end"
+  ]
+ ],
+ "ticker": "JPY=X",
+ "fallback_price": 161.46,
+ "fallback_note": "Yahoo JPY=X close 14 Dec 2026",
+ "units": {
+  "sym": "",
+  "axis": "yen per $",
+  "per": "yen per $",
+  "size_label": "Notional (US$)",
+  "size_default": 10000,
+  "size_step": 1000,
+  "size_help": "Dollar amount of the position. P&L is converted to US$ at the entry price.",
+  "size_word": "US$ notional",
+  "money_divisor_is_price": true,
+  "dec": 2,
+  "chart_alt": "USDJPY paths to end-March 2027: defended below 164, a break above 165, or a reversal toward 149",
+  "contracts": [
+   100000,
+   10000
+  ],
+  "contract_help": "US$100,000 = a standard FX option notional; US$10,000 = a mini.",
+  "name": "USDJPY",
+  "option_defaults": {
+   "Call spread": [
+    163.0,
+    166.0
+   ],
+   "Put spread": [
+    152.0,
+    158.0
+   ],
+   "Call": [
+    164.0,
+    0.0
+   ],
+   "Put": [
+    158.0,
+    0.0
+   ],
+   "Strangle": [
+    155.0,
+    166.0
+   ]
+  },
+  "premium_default": 0.8,
+  "implied_note": "For a currency the market's fair future price is the forward, below spot by about the US-Japan rate gap (roughly 2.5 yen to March). Spot sits above what these paths average to, so read the market side from option prices instead."
+ },
+ "hero": {
+  "title": "Will Japan hold the line on the yen?",
+  "hook": "A dollar buys more than 161 yen, near the level where Japan (this year joined by the US) has stepped in twice to buy yen. Oil imports, interest-rate gaps and carry traders keep pushing the yen weaker. Japan has deep reserves. Who blinks first?",
+  "now_caption": "USDJPY today: about {now:.2f} yen per dollar.",
+  "paths": [
+   {
+    "emoji": "🛡️",
+    "label": "The line holds",
+    "text": "Japan steps in again; sharp drop, slow climb back",
+    "range": "about 152-164",
+    "scenario": "Defended"
+   },
+   {
+    "emoji": "🔺",
+    "label": "The line breaks",
+    "text": "The dollar pushes past 165",
+    "range": "165-172",
+    "scenario": "Breaks"
+   },
+   {
+    "emoji": "🔻",
+    "label": "The yen turns",
+    "text": "Rate gap narrows, carry trades unwind",
+    "range": "144-154",
+    "scenario": "Reversal"
+   }
+  ]
+ }
+}

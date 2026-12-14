@@ -13,7 +13,8 @@ def load_us() -> dict[str, pd.Series]:
     return {k: fred(k) for k in ("GASREGW", "CPIAUCSL", "CPILFESL", "DGS2", "DFEDTARU")}
 
 
-specs = sorted((DOCS / "cases").glob("*.json"), reverse=True)
+specs = [p for p in sorted((DOCS / "cases").glob("*.json"), reverse=True)
+         if load_scenarios(str(p)).get("ticker") in ("BZ=F", "CL=F")]
 spec = load_scenarios(str(specs[0]))
 names = [s["name"] for s in spec["scenarios"]]
 probs = {s["name"]: s["prob"] for s in spec["scenarios"]}
