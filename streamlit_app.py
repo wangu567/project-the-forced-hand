@@ -23,6 +23,8 @@ page = st.navigation(
         CASES,
         st.Page("app_pages/options_lab.py", title="Options lab", icon=":material/functions:",
                 help="Value an option structure on the latest case's paths, under your odds and the market's."),
+        st.Page("app_pages/transmission.py", title="Oil to Fed chain", icon=":material/account_tree:",
+                help="Push each oil path through petrol, CPI, the Fed and the 2-year yield, and compare with market pricing."),
         st.Page("app_pages/home.py", title="The theory", icon=":material/front_hand:",
                 help="What a forced hand is, the two-part test and the five laws."),
         st.Page("app_pages/scorer.py", title="Score a candidate", icon=":material/fact_check:",
