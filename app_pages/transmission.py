@@ -199,8 +199,7 @@ with st.expander("How the chain works and its limits", icon=":material/info:"):
         "- **2-year fair value** = average expected policy rate over two years + a term premium set so the market path gives "
         "today's yield.\n"
         "- Core inflation, food, rents, wages and tariffs are held flat. The market may be pricing hikes for exactly those "
-        "reasons, so a gap here is a question to investigate, not proof of an edge.
-"
+        "reasons, so a gap here is a question to investigate, not proof of an edge.\n"
         "- Rules of thumb, not a tested edge. Under your rules, log it in the forward log before trading. Research, not "
         "investment advice."
     )
