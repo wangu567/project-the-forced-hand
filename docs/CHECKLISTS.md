@@ -150,4 +150,4 @@ Any box left empty in sections 6a, 6c or 6e = NO TRADE.
 
 Worked example (USD/JPY ceiling, Ministry of Finance, 18 Dec 2026): Giant Checklist 1 ATTACKER, 2 MIXED, 2 GIANT = the giant holds.
 Options lean toward a stronger yen, but that side is crowded and probably not cheap.
-CME 6J book on 21 Dec: dollar sellers waiting at about 161.7, 162.5, 163.5 and 164.6 (spot); thin buyers below. The book agrees with the giant.
+CME 6J book on 20 Dec (Sunday evening, New York time): dollar sellers waiting at about 161.7, 162.5, 163.5 and 164.6 (spot); thin buyers below. The book agrees with the giant.
