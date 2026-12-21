@@ -1,0 +1,158 @@
+{
+ "instrument": "Brent crude, $ per barrel",
+ "as_of": "2026-12-20",
+ "note": "Judgment paths, not a model. Ranges show where each path could sit; probabilities are editable.",
+ "scenarios": [
+  {
+   "name": "Deal",
+   "prob": 0.27,
+   "why": "Qatar revives talks; blockade eased, Hormuz reopens; attacks stop",
+   "points": [
+    [
+     "2026-12-18",
+     90,
+     90,
+     90
+    ],
+    [
+     "2027-01-15",
+     84,
+     79,
+     88
+    ],
+    [
+     "2027-02-15",
+     77,
+     72,
+     81
+    ],
+    [
+     "2027-03-31",
+     74,
+     70,
+     78
+    ]
+   ]
+  },
+  {
+   "name": "Stalemate",
+   "prob": 0.39,
+   "why": "Attacks without lost barrels; spikes fade; 2027 surplus caps rallies",
+   "points": [
+    [
+     "2026-12-18",
+     90,
+     90,
+     90
+    ],
+    [
+     "2027-01-15",
+     86,
+     80,
+     91
+    ],
+    [
+     "2027-02-15",
+     84,
+     78,
+     90
+    ],
+    [
+     "2027-03-31",
+     82,
+     76,
+     90
+    ]
+   ]
+  },
+  {
+   "name": "Escalation",
+   "prob": 0.34,
+   "why": "Real barrels lost: terminal hit, escorts suspended or Hormuz flows collapse; strikes resume",
+   "points": [
+    [
+     "2026-12-18",
+     90,
+     90,
+     90
+    ],
+    [
+     "2027-01-01",
+     93,
+     87,
+     99
+    ],
+    [
+     "2027-01-31",
+     108,
+     96,
+     120
+    ],
+    [
+     "2027-02-28",
+     108,
+     95,
+     122
+    ],
+    [
+     "2027-03-31",
+     105,
+     92,
+     120
+    ]
+   ]
+  }
+ ],
+ "events": [
+  [
+   "2026-12-31",
+   "Iran's oil money runs out"
+  ],
+  [
+   "2027-01-04",
+   "New US Congress"
+  ],
+  [
+   "2027-01-19",
+   "Fade call scored (Brent < $87?)"
+  ]
+ ],
+ "ticker": "BZ=F",
+ "fallback_price": 90.01,
+ "fallback_note": "Brent settlement Fri 18 Dec 2026 (EnergyNow), front-month",
+ "gaps": {
+  "curve_root": "BZ",
+  "vol_index": "^OVX",
+  "cot_ice_brent": true,
+  "cot_cftc": {
+   "NYMEX WTI": "067651"
+  }
+ },
+ "hero": {
+  "title": "Three ways this could end by March",
+  "hook": "Iran hit 8 tankers in one day and its attacks are spreading beyond the Strait of Hormuz. Brent jumped 6% in a week, to $90. But no oil has actually been lost, talks are frozen, and traders who bet on a spike on Thursday sold it again on Friday. Is this the start of a real supply shock, or fear that fades?",
+  "paths": [
+   {
+    "emoji": "🟢",
+    "label": "A deal",
+    "text": "Oil gets cheaper",
+    "range": "about $70-78 a barrel",
+    "scenario": "Deal"
+   },
+   {
+    "emoji": "⚪",
+    "label": "Nothing changes",
+    "text": "Oil stays roughly where it is",
+    "range": "$78-90 a barrel",
+    "scenario": "Stalemate"
+   },
+   {
+    "emoji": "🔴",
+    "label": "Things get worse",
+    "text": "Oil jumps above $100",
+    "range": "$100-120 a barrel",
+    "scenario": "Escalation"
+   }
+  ]
+ }
+}
