@@ -12,6 +12,7 @@ The rule: trade only with **a forced factor AND a visible reason to last**, and 
 - **2025-26 catalogue**: past forced hands, scored with hindsight (teaching only).
 - **Trading process**: scan → name the actor → reason to last + kill switch → priced? → seal → route through a tested rule → manage → record → review.
 - **AI scout prompt**: `docs/AI_SCOUT_PROMPT.md`, copy-ready for any AI with web search; outputs CSV rows the log can import.
+- **Checklists**: `docs/CHECKLISTS.md`, every checklist for trading forced-hand setups in the order you use them (two-part test, 0-5 score, Giant Checklist, options read, CME futures order book read, entry, manage). Also the Checklists page in the app.
 
 ## Run locally
 ```

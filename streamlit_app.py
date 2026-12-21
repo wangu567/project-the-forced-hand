@@ -35,6 +35,8 @@ page = st.navigation(
                 help="Twelve 2027 candidates scored on 11 Dec 2026, with triggers and kill switches."),
         st.Page("app_pages/catalogue.py", title="2025-26 catalogue", icon=":material/history:",
                 help="Past forced hands across all markets, scored with hindsight, for learning only."),
+        st.Page("app_pages/checklists.py", title="Checklists", icon=":material/checklist:",
+                help="Every checklist for trading forced-hand setups, in the order you use them."),
         st.Page("app_pages/process.py", title="Trading process", icon=":material/route:",
                 help="The step-by-step process for trading forced actors, from scan to review."),
         st.Page("app_pages/scout.py", title="AI scout prompt", icon=":material/smart_toy:",
